@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Password Validation</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #f4f4f4;
+        }
+
+        .form {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px;
+            border: none;
+            background: black;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .message {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <form class="form">
+        <input type="password" id="password" placeholder="Enter password" required>
+
+        <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+
+        <button type="submit">Submit</button>
+
+        <p class="message"></p>
+    </form>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+        let form = document.querySelector(".form");
+        let password = document.querySelector("#password");
+        let confirmPassword = document.querySelector("#confirmPassword");
+        let message = document.querySelector(".message");
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            if (password.value === confirmPassword.value) {
+
+
+                message.classList.remove("error");
+                message.classList.add("success");
+                let data = {
+                    password: password.value,
+                    id: "<%= id %>"
+                }
+                let res = await axios.post("http://localhost:3000/api/auth/set-password", data)
+
+                password.value = ""
+                confirmPassword.value = ""
+                message.innerText = "Password changed succesfully✅";
+            } else {
+
+                message.innerText = "Passwords do not match ❌";
+                message.classList.remove("success");
+                message.classList.add("error");
+
+            }
+        });
+    </script>
+
+</body>
+
+</html>

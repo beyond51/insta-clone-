@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+
+<body>
+    <div class="h-screen w-screen bg-red-100 flex items-center justify-center">
+        <form class="flex flex-col gap-2 border p-10 w-fit " action="/update" method="post">
+            <input class="border p-2 " type="text" name="name" placeholder="name" value="<%= user.name %>">
+            <input class="border p-2 " type="text" name="email" placeholder="email" value="<%= user.email %>">
+            <input class="border p-2 " type="password" name="password" placeholder="password"
+                value="<%= user.password %>">
+            <button class="bg-green-500 p-2">submit</button>
+        </form>
+    </div>
+</body>
+
+</html>

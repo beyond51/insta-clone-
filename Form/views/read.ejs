@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+
+<body>
+    <div class="h-screen w-screen bg-red-100 p-10 ">
+        <a href="/" class="text-red-400 underline ">go back</a>
+        <div class="flex flex-wrap gap-3">
+
+            <% users.forEach((val)=> { %>
+                <div class="h-30 min-w-30 border rounded-xl bg-white flex flex-col items-center justify-between p-2">
+                    <div>
+                        <h1>
+                            <%= val.name %>
+                        </h1>
+                        <h1>
+                            <%=val.email %>
+                        </h1>
+                    </div>
+                    <div class="flex items-center w-full justify-between">
+                        <a class="text-green-500" href="/edit/<%= val.id %>">edit</a>
+                        <a class="text-red-500" href="/delete/<%= val.id %>">delete</a>
+                    </div>
+                </div>
+                <% } ) %>
+
+
+        </div>
+    </div>
+
+
+</body>
+
+</html>
